@@ -45,7 +45,8 @@ void UGGPartida::Aplica()
 void UGGPartida::Guarda() { if (!FString(FCommandLine::Get()).Contains(TEXT("-GG"))) SaveConfig(); }
 
 // ---------------------------------------------------------------- control
-void AGGControl::BeginPlay() { Super::BeginPlay(); if (UGGPartida* P = UGGPartida::De(this)) if (!FString(FCommandLine::Get()).Contains(TEXT("-GG"))) P->Aplica(); }
+void AGGControl::BeginPlay() { Super::BeginPlay(); if (IsLocalController()) { SetInputMode(FInputModeGameOnly()); bShowMouseCursor = false; }      // el modo del menu sobrevive al cambio de mapa y dejaria el raton sin capturar
+	if (UGGPartida* P = UGGPartida::De(this)) if (!FString(FCommandLine::Get()).Contains(TEXT("-GG"))) P->Aplica(); }
 bool AGGControl::InputKey(const FInputKeyEventArgs& P)
 {
 	if (P.Event != IE_Released && P.Event != IE_Axis) if (AGGMarcador* M = Cast<AGGMarcador>(MyHUD)) if (M->Tecla(P.Key, P.Event == IE_Pressed || P.Event == IE_DoubleClick)) return true;
