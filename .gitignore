@@ -1,0 +1,6 @@
+# herramientas del editor, ajenas al proyecto (contienen rutas locales)
+.github/modernize/
+__pycache__/
+*.pyc
+*.blend1
+.claude/settings.local.json

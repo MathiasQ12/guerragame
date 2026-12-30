@@ -1,0 +1,198 @@
+{
+ "reposo": {
+  "duracion": 4.0,
+  "bucle": true
+ },
+ "apuntar": {
+  "duracion": 3.0,
+  "bucle": true
+ },
+ "agachado": {
+  "duracion": 3.0,
+  "bucle": true
+ },
+ "caminar": {
+  "duracion": 1.1,
+  "bucle": true,
+  "velocidad_m_s": 1.151,
+  "direccion": "adelante"
+ },
+ "caminar_apuntando": {
+  "duracion": 1.1,
+  "bucle": true,
+  "velocidad_m_s": 0.951,
+  "direccion": "adelante"
+ },
+ "caminar_atras": {
+  "duracion": 1.1,
+  "bucle": true,
+  "velocidad_m_s": 0.801,
+  "direccion": "atras"
+ },
+ "lateral_izquierda": {
+  "duracion": 0.8,
+  "bucle": true,
+  "velocidad_m_s": 0.6,
+  "direccion": "izquierda"
+ },
+ "lateral_derecha": {
+  "duracion": 0.8,
+  "bucle": true,
+  "velocidad_m_s": 0.6,
+  "direccion": "derecha"
+ },
+ "correr": {
+  "duracion": 0.7,
+  "bucle": true,
+  "velocidad_m_s": 3.303,
+  "direccion": "adelante"
+ },
+ "agachado_caminar": {
+  "duracion": 1.1,
+  "bucle": true,
+  "velocidad_m_s": 0.751,
+  "direccion": "adelante"
+ },
+ "disparar": {
+  "duracion": 0.3,
+  "bucle": false,
+  "eventos_s": {
+   "disparo": 0
+  }
+ },
+ "recargar": {
+  "duracion": 2.6,
+  "bucle": false,
+  "eventos_s": {
+   "quitar_cargador": 0.55,
+   "coger_cargador": 1.05,
+   "meter_cargador": 1.6,
+   "cerrojo": 2.05
+  }
+ },
+ "lanzar_granada": {
+  "duracion": 1.9,
+  "bucle": false,
+  "eventos_s": {
+   "coger": 0.35,
+   "soltar": 1.05
+  }
+ },
+ "saltar": {
+  "duracion": 1.3,
+  "bucle": false,
+  "eventos_s": {
+   "despegue": 0.33,
+   "aterrizaje": 0.8
+  }
+ },
+ "impacto": {
+  "duracion": 0.533,
+  "bucle": false
+ },
+ "morir": {
+  "duracion": 2.0,
+  "bucle": false,
+  "eventos_s": {
+   "soltar_arma": 0.75
+  }
+ },
+ "pistola_reposo": {
+  "duracion": 4.0,
+  "bucle": true
+ },
+ "pistola_apuntar": {
+  "duracion": 3.0,
+  "bucle": true
+ },
+ "pistola_agachado": {
+  "duracion": 3.0,
+  "bucle": true
+ },
+ "pistola_caminar": {
+  "duracion": 1.1,
+  "bucle": true,
+  "velocidad_m_s": 1.151,
+  "direccion": "adelante"
+ },
+ "pistola_caminar_apuntando": {
+  "duracion": 1.1,
+  "bucle": true,
+  "velocidad_m_s": 0.951,
+  "direccion": "adelante"
+ },
+ "pistola_caminar_atras": {
+  "duracion": 1.1,
+  "bucle": true,
+  "velocidad_m_s": 0.801,
+  "direccion": "atras"
+ },
+ "pistola_lateral_izquierda": {
+  "duracion": 0.8,
+  "bucle": true,
+  "velocidad_m_s": 0.6,
+  "direccion": "izquierda"
+ },
+ "pistola_lateral_derecha": {
+  "duracion": 0.8,
+  "bucle": true,
+  "velocidad_m_s": 0.6,
+  "direccion": "derecha"
+ },
+ "pistola_correr": {
+  "duracion": 0.7,
+  "bucle": true,
+  "velocidad_m_s": 3.303,
+  "direccion": "adelante"
+ },
+ "pistola_agachado_caminar": {
+  "duracion": 1.1,
+  "bucle": true,
+  "velocidad_m_s": 0.751,
+  "direccion": "adelante"
+ },
+ "pistola_disparar": {
+  "duracion": 0.3,
+  "bucle": false,
+  "eventos_s": {
+   "disparo": 0
+  }
+ },
+ "pistola_recargar": {
+  "duracion": 2.5,
+  "bucle": false,
+  "eventos_s": {
+   "quitar_cargador": 0.4,
+   "coger_cargador": 0.92,
+   "meter_cargador": 1.42,
+   "corredera": 1.95
+  }
+ },
+ "pistola_lanzar_granada": {
+  "duracion": 1.9,
+  "bucle": false,
+  "eventos_s": {
+   "coger": 0.35,
+   "soltar": 1.05
+  }
+ },
+ "pistola_saltar": {
+  "duracion": 1.3,
+  "bucle": false,
+  "eventos_s": {
+   "despegue": 0.33,
+   "aterrizaje": 0.8
+  }
+ },
+ "pistola_impacto": {
+  "duracion": 0.533,
+  "bucle": false
+ },
+ "pistola_morir": {
+  "duracion": 2.0,
+  "bucle": false,
+  "eventos_s": {
+   "soltar_arma": 0.75
+  }
+ }
+}
