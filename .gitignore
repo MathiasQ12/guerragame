@@ -4,3 +4,9 @@ __pycache__/
 *.pyc
 *.blend1
 .claude/settings.local.json
+
+# Unreal: se regeneran solos
+unreal/Saved*/
+unreal/Intermediate/
+unreal/DerivedDataCache/
+unreal/Binaries/
