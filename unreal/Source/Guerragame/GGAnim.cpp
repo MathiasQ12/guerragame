@@ -75,7 +75,7 @@ void UGGAnim::NativeUpdateAnimation(float Dt)
 		const float F = V.X/Vel, L = V.Y/Vel, T = FMath::Abs(F)+FMath::Abs(L);
 		Pon("caminar_apuntando", FMath::Max(F, 0.f)/T, 95.1f, 1.1f); Pon("caminar_atras", FMath::Max(-F, 0.f)/T, 80.1f, 1.1f); Pon("lateral_derecha", FMath::Max(L, 0.f)/T, 60, .8f); Pon("lateral_izquierda", FMath::Max(-L, 0.f)/T, 60, .8f);
 	}
-	else { const float R = FMath::Clamp((Vel-190)/120, 0.f, 1.f); Pon("caminar", 1-R, 115.1f, 1.1f); Pon("correr", R, 330.3f, .7f); }
+	else { const float R = FMath::Clamp((Vel-190)/120, 0.f, 1.f); Pon("caminar", 1-R, 115.1f, 1.1f); Pon("correr", R, 420.3f, .6667f); }
 	Fase = FMath::Frac(Fase+Ritmo*Dt);
 	for (auto& P : Obj) Pesos.FindOrAdd(P.Key);
 	const float Vz0 = FMath::Max(M->JumpZVelocity, 1.f), U = FMath::Clamp((Vz0-S->GetVelocity().Z)/(2*Vz0), 0.f, 1.f); X.BajaRaiz = 0; float Tot = 0;

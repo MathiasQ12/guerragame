@@ -187,12 +187,23 @@ def lateral(t, d):
 def _(t): return lateral(t, 1)
 @clip("lateral_derecha", .8, vel=(.60, "derecha"))
 def _(t): return lateral(t, -1)
-@clip("correr", .7, vel=(3.3, "adelante"))
+T_COR, V_COR, A_COR = 20/FPS, 4.2, .30   # ciclo (s), velocidad del juego (m/s) y parte del ciclo con cada pie apoyado
+def carrera(b, p):
+    """Piernas, pelvis y tronco de la carrera; el pie izquierdo pisa en p=0 y hay una fase de vuelo tras cada apoyo."""
+    q = dict(b, pp=12, sp=15, hp=7, lx=-.10, rx=-.10, ly=0, ry=0, pz=-.063); z = V_COR*T_COR*A_COR; c = cos(2*pi*(p-.03))
+    for l, f in (("l", 0), ("r", .5)):
+        u = (p+f) % 1
+        if u < A_COR: y = -.5*z+z*u/A_COR
+        else:                           # sale hacia atras con el impulso, adelanta la rodilla y retrocede justo antes de pisar
+            t = (u-A_COR)/(1-A_COR); m = z*(1-A_COR)/A_COR; y = .5*z*(2*t**3-3*t*t+1)-.5*z*(3*t*t-2*t**3)+.55*m*(t**3-2*t*t+t)+.62*m*(t**3-t*t)
+        q[l+"y"] = y+.092; q[l+"z"] = curva([(0, 0), (A_COR, 0), (.40, .13), (.54, .36), (.66, .33), (.80, .19), (.93, .055), (1, 0)], u)
+        q[l+"p"] = curva([(0, -5), (.05, 0), (.13, 3), (.22, 27), (A_COR, 58), (.40, 70), (.54, 62), (.68, 28), (.84, -4), (.94, -8)], u, 1)
+        q[l+"t"] = curva([(0, 1), (A_COR, 1), (.42, .3), (.9, .3), (1, 1)], u)
+    return mas(q, pz=-.034*cos(4*pi*(p-.14)), px=.012*onda(p), pr=-3.5*onda(p, 1, -.02), sr=3.5*onda(p, 1, -.02), pyaw=-10*c, sy=22*c, sp=1.5*cos(4*pi*(p-.18)), hp=1.2*cos(4*pi*(p-.22)))
+@clip("correr", T_COR, vel=(V_COR, "adelante"))
 def _(t):
-    b = dict(BASE, pp=9, sp=9, hp=4, lx=-.11, rx=-.11, ly=0, ry=0, ax=-.08, ay=-.29, az=-.21, ap=18, ayaw=55, el=.8, er=.9); p = t/.7; c = cos(2*pi*(p-.05))
-    q = marcha(dict(b, pz=-.082), p, .34, 3.3*.7*.34, .20, centro=.10, pitch=P_COR)
-    for l, f in (("l", 0), ("r", .5)): q[l+"z"] += curva([(.34, 0), (.52, .13), (.68, .10), (.88, 0), (1, 0), (1.2, 0)], (p+f) % 1, 1)     # talon alto en el recobro
-    return mas(q, pz=-.034*cos(4*pi*(p-.15)), px=.012*onda(p, 1, .0), pr=-3*onda(p), sr=3*onda(p), pyaw=-9*c, sy=15*c, az=-.018*onda(p, 2, .2), ap=3*onda(p, 2, .2), hp=1.5*onda(p, 2))
+    p = t/T_COR; q = carrera(dict(BASE, ax=-.08, ay=-.29, az=-.21, ap=18, ayaw=55, el=.8, er=.9), p); c = cos(2*pi*(p-.03))
+    return mas(q, sy=-8*c, ax=.015*c, ar=4*c, az=-.018*onda(p, 2, .2), ap=3*onda(p, 2, .2))      # el fusil sujeta los brazos: menos giro de hombros
 @clip("agachado_caminar", 1.1, vel=(.75, "adelante"))
 def _(t):
     b = dict(APUNTAR, pp=16, sp=12, hp=14, lx=-.04, rx=-.04, ly=0, ry=.02, ryaw=-8, lk=.15, rk=.15); p = t/1.1
@@ -275,14 +286,11 @@ def p_lateral(t, d):
 def _(t): return p_lateral(t, 1)
 @clip("pistola_lateral_derecha", .8, vel=(.60, "derecha"))
 def _(t): return p_lateral(t, -1)
-@clip("pistola_correr", .7, vel=(3.3, "adelante"))
-def _(t):                               # pistola en la derecha pegada al pecho; el brazo izquierdo bracea
-    b = dict(P_BASE, pp=9, sp=9, hp=4, lx=-.11, rx=-.11, ly=0, ry=0, ax=-.10, ay=-.27, az=-.20, ap=28, ayaw=18, rc=1, el=.5, er=.9, ml=0, fi=.12, fl=.6,
-             ipx=-1, ipy=0, ipz=0); p = t/.7; c = cos(2*pi*(p-.05))
-    q = marcha(dict(b, pz=-.082), p, .34, 3.3*.7*.34, .20, centro=.10, pitch=P_COR)
-    for l, f in (("l", 0), ("r", .5)): q[l+"z"] += curva([(.34, 0), (.52, .13), (.68, .10), (.88, 0), (1, 0), (1.2, 0)], (p+f) % 1, 1)
-    a = .5+.5*c; q.update(ix=.17+.10*a, iy=-.37+.33*a, iz=1.23-.16*a, ifx=-.25+.2*a, ify=-.70-.1*a, ifz=.55-1.0*a, el=.25)      # el brazo va atras cuando pisa el pie izquierdo
-    return mas(q, pz=-.034*cos(4*pi*(p-.15)), px=.012*onda(p), pr=-3*onda(p), sr=3*onda(p), pyaw=-9*c, sy=15*c, az=-.018*onda(p, 2, .2), ap=3*onda(p, 2, .2), hp=1.5*onda(p, 2))
+@clip("pistola_correr", T_COR, vel=(V_COR, "adelante"))
+def _(t):                               # pistola en la derecha; los dos brazos bracean con el codo doblado, cada uno contrario a su pierna
+    p = t/T_COR; q = carrera(dict(P_BASE, rc=.5, el=.3, er=.45, ml=0, fi=.12, fl=.95, ayaw=8), p); a = .5+.5*cos(2*pi*(p-.03)); h = 4*a*(1-a)
+    q.update(ix=.17+.10*a, iy=-.46+.53*a, iz=1.20-.10*a-.09*h, ifx=-.30+.30*a, ify=-.70-.2*a, ifz=.60-.95*a, ipx=-1, ipy=0, ipz=0)
+    b = 1-a; q.update(ax=-.10-.09*b, ay=-.37+.31*b, az=-.17-.13*b-.03*h, ap=20+32*b); return q
 @clip("pistola_agachado_caminar", 1.1, vel=(.75, "adelante"))
 def _(t): return andar(dict(P_PASO, pp=16, sp=12, hp=10, lx=-.04, rx=-.04, lk=.15, rk=.15), t/1.1, .75*1.1*.62, -.27, .6, centro=.03, alto=.07, pitch=[(a, v*.7) for a, v in P_AND])
 @clip("pistola_disparar", .3, False, eventos={"disparo": 0})

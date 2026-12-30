@@ -42,9 +42,9 @@
   "direccion": "derecha"
  },
  "correr": {
-  "duracion": 0.7,
+  "duracion": 0.667,
   "bucle": true,
-  "velocidad_m_s": 3.408,
+  "velocidad_m_s": 4.338,
   "direccion": "adelante"
  },
  "agachado_caminar": {
@@ -140,9 +140,9 @@
   "direccion": "derecha"
  },
  "pistola_correr": {
-  "duracion": 0.7,
+  "duracion": 0.667,
   "bucle": true,
-  "velocidad_m_s": 3.408,
+  "velocidad_m_s": 4.338,
   "direccion": "adelante"
  },
  "pistola_agachado_caminar": {
